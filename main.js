@@ -2,6 +2,7 @@ var scale=1.5,/*try 2 or 3 or 4 or 5 or 10*/
 cnv,ctx,w,h,player,camera,Game,interval,score=0,hscore=0,playerbg=0,s,angle=-Math.PI/4;
 function yf(){
   getdata();
+  document.getElementById("menu").setAttribute("hscore", "High Score: " + hscore);
   document.body.removeChild(document.getElementById("loading"));
   cnv=document.getElementById("cnv");
   ctx=cnv.getContext("2d");
@@ -26,7 +27,7 @@ function yf(){
   ctx.rotate(angle)
   s=Math.sqrt(w*w+h*h);
   
-  if (!Number.isSafeInteger(playerbg) || playerbg < 0 || playerbg > 4) playerbg = 0;
+  if (!Number.isSafeInteger(playerbg) || playerbg < 0 || playerbg > 5) playerbg = 0;
   player=new Player();
   fit();
   window.addEventListener("resize", fit);
@@ -137,8 +138,8 @@ var Player=function(){
   this.r=25*scale;
   this.speedx=0;
   this.speedy=-Math.floor(this.r/3);
-  this.bgs=["#0099ff","#00ff99","#ffcc00","#ff99cc","#ffffff"];
-  this.clrs=["rgba(0,200,250,0.3)","rgba(0,250,200,0.3)","rgba(250,200,0,0.3)","rgba(250,150,200,0.3)","rgba(250,250,250,0.3)"];
+  this.bgs=["#0099ff","#00ff99","#ffcc00","#ff99cc","#ffffff","#b888ff"]; 
+  this.clrs=["rgba(0,200,250,0.3)","rgba(0,250,200,0.3)","rgba(250,200,0,0.3)","rgba(250,150,200,0.3)","rgba(250,250,250,0.3)","rgba(184,136,255,0.3)"]; 
   this.bg=this.bgs[playerbg];
   this.clr=this.clrs[playerbg];
   this.p=new Path(0,0,0,0,"v",0,0);
